@@ -10,8 +10,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
@@ -58,20 +58,20 @@ jobs:
 
       - name: Upload self-test screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-self-test
           path: self-test
           if-no-files-found: warn
 
       - name: Upload app (x64)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: RemoteForKEF-win-x64
           path: dist/RemoteForKEF-win-x64
 
       - name: Upload app (ARM64)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: RemoteForKEF-win-arm64
           path: dist/RemoteForKEF-win-arm64
@@ -83,7 +83,7 @@ jobs:
       run:
         working-directory: macos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: swift --version
       - run: swift test
       # Universal (Apple silicon + Intel) app bundle, ad hoc signed.
@@ -110,14 +110,14 @@ jobs:
             cat "$out/report.txt" || echo "no report"
           done
           exit "$status"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: macos-self-test
           path: ${{ runner.temp }}/mac-self-test
       - name: Zip app
         run: ditto -c -k --keepParent "build/Remote for KEF.app" "build/RemoteForKEF-macos.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: RemoteForKEF-macos
           path: macos/build/RemoteForKEF-macos.zip
@@ -129,6 +129,6 @@ jobs:
       run:
         working-directory: macos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: apt-get update && apt-get install -y libssl-dev pkg-config
       - run: swift test

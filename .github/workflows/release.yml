@@ -51,10 +51,10 @@ jobs:
       SIGNPATH_PROJECT: ${{ vars.SIGNPATH_PROJECT_SLUG || 'Remote-for-KEF' }}
       SIGNPATH_POLICY: ${{ vars.SIGNPATH_SIGNING_POLICY || 'release-signing' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
@@ -99,7 +99,7 @@ jobs:
       - name: Upload the app's files for signing
         id: app-unsigned
         if: env.SIGN == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: signpath-app
           path: sign/app
@@ -166,7 +166,7 @@ jobs:
       - name: Upload the installers for signing
         id: setup-unsigned
         if: env.SIGN == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: signpath-setup
           path: sign/setup
@@ -198,7 +198,7 @@ jobs:
             ./.github/scripts/check-signature.ps1 "upload/$name"
           }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-windows
           path: upload
@@ -213,7 +213,7 @@ jobs:
     env:
       DEVELOPER_ID_IDENTITY: ${{ secrets.DEVELOPER_ID_IDENTITY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
 
@@ -303,7 +303,7 @@ jobs:
             echo "::warning::No SPARKLE_ED_PRIVATE_KEY secret, so no appcast.xml: installed Mac copies won't see this release until one is added (see CONTRIBUTING.md)."
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-macos
           path: macos/upload
@@ -315,7 +315,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Only the downloads, not the files uploaded for signing.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: release-*
           path: upload
@@ -349,7 +349,7 @@ jobs:
       run:
         working-directory: macos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
       - name: Sign and attach appcast.xml
